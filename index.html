@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUATE XITER</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+background: linear-gradient(135deg,#000,#1a0000,#000);
+color:white;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.login{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:rgba(0,0,0,0.9);
+border:1px solid red;
+padding:40px;
+border-radius:20px;
+width:350px;
+text-align:center;
+box-shadow:0 0 60px red;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+background:#111;
+border:none;
+color:white;
+border-radius:10px;
+}
+
+button{
+padding:12px;
+margin:5px;
+border:none;
+background:red;
+color:white;
+border-radius:20px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+background:#ff2a2a;
+transform:scale(1.05);
+}
+
+.app{display:none;height:100vh}
+
+nav{
+display:flex;
+justify-content:space-around;
+background:#0a0a0a;
+padding:15px;
+border-bottom:1px solid red;
+}
+
+nav button{
+background:transparent;
+border:1px solid red;
+}
+
+.page{
+display:none;
+padding:30px;
+height:calc(100vh - 60px);
+overflow:auto;
+}
+.active{display:block}
+
+.card{
+background:#111;
+padding:20px;
+margin:10px;
+border-radius:10px;
+text-align:center;
+}
+
+.productos-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.producto img{
+width:100%;
+height:150px;
+border-radius:10px;
+}
+
+.precios{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+}
+
+.precio{
+background:#111;
+padding:20px;
+border-radius:10px;
+}
+
+.vendedores{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.vendedor img{
+width:100%;
+height:120px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.descargas button{
+width:100%;
+margin:5px 0;
+}
+
+footer{
+text-align:center;
+padding:10px;
+background:#0a0a0a;
+border-top:1px solid red;
+}
+
+h1{color:red;margin-bottom:15px}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="login" id="loginBox">
+<div class="box">
+<h2>🛡️GUATE XITER🛡️</h2>
+
+<p>🔥 Empresa #1 GUATE XITER</p>
+<p>🛡️ Sistema 100% seguro y confiable</p>
+<hr style="margin:10px 0; border:1px solid #333;">
+<p>🚀 LO QUE OBTIENES</p>
+<p>✔ Acceso a contenido privado</p>
+<p>✔ Descargas directas y rápidas</p>
+<p>✔ Herramientas actualizadas</p>
+<p>✔ Beneficios exclusivos</p>
+<hr style="margin:10px 0; border:1px solid #333;">
+
+
+<hr style="margin:10px 0; border:1px solid #333;">
+
+<p>🔐 SEGURIDAD</p>
+<p>✔ Protección de datos</p>
+<p>✔ Sistema anti errores</p>
+<p>✔ Privacidad total</p>
+
+<hr style="margin:10px 0; border:1px solid #333;">
+
+<p style="color:#00ffcc;">🔥 Únete ahora y accede a todo el contenido exclusivo 🔥</p>
+<footer>
+© 2026 GUATE XITER | Todos los derechos reservados<br>
+💻 Developer: <span style="color:#00ffcc;">xDavid</span>
+</footer>
+<input id="user" placeholder="Usuario">
+<input id="pass" type="password" placeholder="Contraseña">
+
+<button onclick="login()">Entrar</button>
+<button onclick="register()">Registrarse</button>
+</div>
+</div>
+
+<div class="app" id="app">
+
+<nav>
+<button onclick="show('inicio')">Inicio</button>
+<button onclick="show('productos')">Productos</button>
+<button onclick="show('precios')">Precios</button>
+<button onclick="show('vendedores')">Vendedores</button>
+<button onclick="show('descargas')">Descargas</button>
+<button onclick="show('contacto')">Contacto</button>
+
+</nav>
+
+<!-- INICIO -->
+<div id="inicio" class="page active">
+<h1>🔥 GUATE XITER</h1>
+
+<div class="card">💻 Plataforma digital premium con acceso exclusivo y contenido privado.</div>
+
+<div class="card">
+🏆 MISIÓN<br>
+Brindar servicios digitales seguros, rápidos y confiables a toda Guatemala.
+</div>
+
+<div class="card">
+👁️ VISIÓN<br>
+Ser la empresa #1 en ventas digitales en toda Latinoamérica.
+</div>
+
+<div class="card">
+🚀 VENTAJAS<br>
+✔ Entrega inmediata<br>
+✔ Atención 24/7<br>
+✔ Sin estafas<br>
+✔ Garantía total
+</div>
+
+<div class="card">
+📊 ESTADÍSTICAS<br>
+✔ +1000 ventas<br>
+✔ +500 clientes<br>
+✔ +99% satisfacción
+</div>
+</div>
+
+<!-- PRODUCTOS -->
+<div id="productos" class="page">
+<h1>Productos</h1>
+
+<div class="productos-grid">
+
+<div class="card producto">
+<img src="https://image2url.com/r2/default/images/1774412656666-b8147d8f-99f3-4d38-88ff-090b596e4a17.png">
+<h3>PANEL ELITE</h3>
+<p>Acceso completo, sin restricciones, incluye soporte y actualizaciones.</p>
+<button onclick="buy()">Comprar</button>
+</div>
+
+<div class="card producto">
+<img src="https://image2url.com/r2/default/images/1774412739502-f8811665-ad69-4f81-b3ea-3d14fbb2664b.jpg">
+<h3>BYPASS APK</h3>
+<p>BLUESTACKS  TELA X86</p>
+<P>MEMU PLAY FREE FIRE NORMAL </P>
+<P>UN AIMBOT GRATIS</P>
+<p>Acceso completo, sin restricciones, incluye soporte y actualizaciones</p>
+<button onclick="buy()">Comprar</button>
+</div>
+
+</div>
+
+<div class="card">
+ℹ️ Todos nuestros productos son verificados y entregados al instante después del pago.
+</div>
+
+</div>
+
+<div id="precios" class="page">
+<h1>PRECIOS DE PANEL Y BYPASS </h1>
+
+<div class="precios">
+<div class="precio">Bypass<br>$1<br>✔ DIA<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">Bypass<br>$6<br>✔ SEMANA<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">Bypass<br>$12<br>✔ MES<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">Bypass<br>$28<br>✔ PERMANENTE<br><button onclick="buy()">Comprar</button></div>
+
+<div class="precio">PANEL<br>$1.65<br>✔ 1 DIA<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">PANEL<br>$6<br>✔ SEMANA<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">PANEL<br>$12<br>✔ 15 DIAS<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">PANEL<br>$16<br>✔ MES<br><button onclick="buy()">Comprar</button></div>
+<div class="precio">PANEL<br>$33<br>✔ PERMANENTE<br><button onclick="buy()">Comprar</button></div>
+
+</div>
+
+<div class="card">
+💡 Todos los planes incluyen soporte y acceso inmediato en GUATE XITER.
+</div>
+
+</div>
+
+<div id="vendedores" class="page">
+<h1>Vendedores Oficiales</h1>
+
+<div class="vendedores">
+
+<div class="card vendedor">
+<P>⭐⭐⭐⭐⭐</P>
+<p>NOMBRE - David</p>
+<p>Atención rápida y segura</p>
+<P>DELOPER C++ Y PAGINAS WEB</P>
+<a href="https://wa.me/50232509982" target="_blank">
+<button>📲 WhatsApp</button>
+</a>
+</div>
+
+<div class="card vendedor">
+<P>⭐⭐⭐⭐</P>
+<p>NOMBRE - SAMU</p>
+<p>Especialista en KEYS Y DUDAS</p>
+<a href="https://wa.me/+573117032509" target="_blank">
+<button>📲 WhatsApp</button>
+</a>
+</div>
+
+<div class="card vendedor">
+<P>⭐⭐⭐⭐⭐⭐<P>
+<p>NOMBRE - SIKI</p>
+<p>Soporte técnico</p>
+<a href="https://wa.me/+573182584483" target="_blank">
+<button>📲 WhatsApp</button>
+</a>
+</div>
+
+<div class="card vendedor">
+<P>⭐⭐⭐⭐⭐⭐<P>
+<p>NOMBRE - JOSE<P>
+<p>Ventas rápidas</p>
+<a href="https://wa.me/+50241455224" target="_blank">
+<button>📲 WhatsApp</button>
+</a>
+</div>
+
+</div>
+</div>
+
+<div id="descargas" class="page">
+  <h1>Descargas</h1>
+
+  <div class="descargas">
+    <button onclick="window.open('https://mega.nz/file/pjokQCSS#XGt_VcIj5WNCl2Fqt16IcEp3LU1kBLMGaUOLxG4dpyw','_blank')">📦 FIX X POR CERTIFICADO</button>
+    <button onclick="window.open('https://mega.nz/file/5yZ0XKrS#SQkHV0AcQRBcJwA32JtdomyOpoTsS5QW_kD3Vm5EKxQ','_blank')">📦 EMULADOR PARA TELA</button>
+    <button onclick="window.open('https://mega.nz/file/pmwGnL6J#yX8LdrtwB4iX6OdQ8TNEftETE6No6ye6o7Fy9F_m3fo','_blank')">📦 FF TELA</button>
+    <button onclick="window.open('https://mega.nz/file/ZyhnmRgD#w2-5zu4Cl5Qr6vJ5J_bgl4wCmcp06rTWHUVN_VVxigU','_blank')">📦 EMULADOR PARA NORMAL</button>
+    <button onclick="window.open('https://mega.nz/file/FyQWRapA#L9RYkWz4m42lHR1SF61k8_AeJJH_QrisluHBnFACRCo','_blank')">📦 FF NORMAL</button>
+    <button onclick="window.open('https://mega.nz/file/d7RQQBTa#h1MdHPAeTefUZZ38OMMpVZkO2UrZI0pttV20I6pMdlc','_blank')">📦 REQUERIMIENTOS </button>
+    <button onclick="window.open('https://mega.nz/file/d2IxGIwL#aYWCXKwO8OXUGh7bay4kR6FXyxPPgdSvvbVKwEEpJ8U','_blank')">📦 EXE BYPASS</button>
+    <button onclick="window.open('https://mega.nz/file/h3ZVHa4J#04csFSajm9onlhVcZL-UByD1qi_L29RX5MKuZEc6Dfo','_blank')">📦 EXE AIMBOT GRATIS</button>
+    <button onclick="window.open('https://mega.nz/file/R6oVwISQ#XVSNWpMoC4IGPIgY56hJXIgA8OOPP2OssY1PSa3Z8xo','_blank')">📦 EXE PANEL ELITE</button>
+  </div>
+
+  <div class="card">
+    ⚠️ Descargas disponibles solo para clientes activos.
+  </div>
+
+</div>
+
+<!-- CONTACTO -->
+<div id="contacto" class="page">
+<h1>Contacto</h1>
+
+<div class="card">
+<a href="https://wa.me/50232509982"><button>📲 WhatsApp Oficial</button></a>
+</div>
+
+<div class="card">
+📞 SOPORTE<br>
+Disponible 24/7 para ayudarte con cualquier problema.
+</div>
+
+<div class="card">
+❓ FAQ<br>
+¿Entrega? → Inmediata<br>
+¿Es seguro? → Sí<br>
+¿Garantía? → Sí
+</div>
+
+<div class="card">
+📜 Reglas<br>
+✔ No spam<br>
+✔ No reembolsos<br>
+✔ Respeto obligatorio
+</div>
+<footer>
+© 2026 GUATE XITER | Todos los derechos reservados<br>
+💻 Developer: <span style="color:#00ffcc;">xDavid</span>
+</footer>
+</div>
+
+<footer>
+© 2026 GUATE XITER | Todos los derechos reservados
+</footer>
+
+</div>
+
+<script>
+function register(){
+if(user.value && pass.value){
+localStorage.setItem(user.value,pass.value);
+alert("Registrado");
+}
+}
+
+function login(){
+if(localStorage.getItem(user.value)==pass.value){
+loginBox.style.display="none";
+app.style.display="block";
+}else alert("Error");
+}
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function buy(){
+window.open("https://wa.me/50232509982");
+}
+
+// PARTICULAS
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.fillStyle="rgba(0,0,0,0.3)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+p.x+=p.dx;
+p.y+=p.dy;
+
+ctx.fillStyle="red";
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+ctx.fill();
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
